@@ -3,6 +3,7 @@ system: base24
 variant: dark
 slug: dracula
 slug_underscored: dracula
+slug_underscored_uppercase: DRACULA
 description: 
 author: FredHappyface (https://github.com/fredHappyface)
 author-escaped: FredHappyface (https://github.com/fredHappyface)

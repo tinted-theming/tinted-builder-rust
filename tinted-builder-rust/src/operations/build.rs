@@ -471,14 +471,19 @@ fn render_list(
     Ok(())
 }
 
-/// Adds a `slug-underscored` property to a serialized scheme mapping so list templates can build
-/// identifiers from scheme slugs, mirroring the `slug-underscored` variable available to
-/// per-scheme templates.
+/// Adds `slug-underscored` and `slug-underscored-uppercase` properties to a serialized scheme
+/// mapping so list templates can build identifiers from scheme slugs, mirroring the variables
+/// available to per-scheme templates.
 fn insert_slug_underscored(value: &mut serde_yaml::Value, slug: &str) {
     if let serde_yaml::Value::Mapping(map) = value {
+        let slug_underscored = slug.replace('-', "_");
+        map.insert(
+            serde_yaml::Value::String("slug-underscored-uppercase".to_string()),
+            serde_yaml::Value::String(slug_underscored.to_uppercase()),
+        );
         map.insert(
             serde_yaml::Value::String("slug-underscored".to_string()),
-            serde_yaml::Value::String(slug.replace('-', "_")),
+            serde_yaml::Value::String(slug_underscored),
         );
     }
 }

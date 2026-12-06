@@ -5,6 +5,8 @@
 ### Added
 
 - Expose a `slug-underscored` variable, matching `scheme-slug-underscored`
+- Expose `slug-underscored-uppercase` and `scheme-slug-underscored-uppercase`
+  variables, such as `SILK_LIGHT`, for building constant names
 - Add `build --prune` flag which deletes previously generated themes, or
   unknown files in out directory, of files that aren't recognised. Renaming a
   scheme previously left the old theme behind in every template repository

@@ -67,6 +67,10 @@ pub fn to_template_context(scheme: &SchemeContext<'_>) -> HashMap<String, String
         "scheme-slug-underscored".to_string(),
         scheme.slug.replace('-', "_"),
     );
+    context.insert(
+        "scheme-slug-underscored-uppercase".to_string(),
+        scheme.slug.replace('-', "_").to_uppercase(),
+    );
     context.insert("scheme-system".to_string(), scheme.system.to_string());
     context.insert(
         "scheme-variant".to_string(),

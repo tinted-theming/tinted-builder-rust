@@ -30,6 +30,8 @@ struct SchemeMetaCtx {
     slug: String,
     #[serde(rename = "slug-underscored")]
     slug_underscored: String,
+    #[serde(rename = "slug-underscored-uppercase")]
+    slug_underscored_uppercase: String,
     system: String,
     supports: SchemeSupports,
     #[serde(rename = "supported-styling-version")]
@@ -72,6 +74,7 @@ pub fn to_template_context(
         description: meta.description.clone().unwrap_or_default(),
         slug: meta.slug.clone(),
         slug_underscored: meta.slug.replace('-', "_"),
+        slug_underscored_uppercase: meta.slug.replace('-', "_").to_uppercase(),
         system: meta.system.to_string(),
         supports: SchemeSupports {
             styling_spec: meta.supports.styling_spec.clone(),
